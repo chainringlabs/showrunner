@@ -59,7 +59,7 @@ dotenvy = "0.15"
 
 # Cron expression parsing for the resync schedule (scheduler.rs). Default
 # features would pull in chrono; only the jiff backend is used.
-croner = { version = "4", default-features = false, features = ["jiff"] }
+croner = { version = "5", default-features = false, features = ["jiff"] }
 
 [dev-dependencies]
 wiremock = "0.6"
