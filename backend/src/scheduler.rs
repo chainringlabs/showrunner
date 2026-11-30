@@ -4,7 +4,7 @@ use std::time::Duration;
 use croner::parser::{CronParser, Seconds};
 use croner::Cron;
 use jiff::tz::TimeZone;
-use jiff::{Timestamp, Zoned};
+use jiff::{Timestamp, ZonedDateTime};
 use tokio::task::JoinHandle;
 
 use crate::config::ScheduleConfig;
@@ -59,7 +59,7 @@ fn parse_cron(expr: &str) -> Result<Cron> {
 /// The first fire time strictly after `after`, in `after`'s time zone. `None`
 /// when the expression has no further occurrence (a year field in the past).
 // @spec RESYNC-TRIGGER-001, RESYNC-TRIGGER-009
-fn next_fire(cron: &Cron, after: &Zoned) -> Option<Zoned> {
+fn next_fire(cron: &Cron, after: &ZonedDateTime) -> Option<ZonedDateTime> {
     cron.find_next_occurrence(after, false).ok()
 }
 
@@ -73,7 +73,7 @@ where
     Fut: Future<Output = ()> + Send + 'static,
 {
     loop {
-        let now = Timestamp::now().to_zoned(tz.clone());
+        let now = Timestamp::now().to_zoned_datetime(tz.clone());
         let Some(next) = next_fire(&cron, &now) else {
             tracing::warn!("resync schedule has no further fire times; scheduler stopped");
             return;
