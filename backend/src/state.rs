@@ -61,7 +61,10 @@ impl AppState {
 /// Today's date in the configured timezone, formatted as YYYY-MM-DD.
 // @spec SHOWS-PROGRESS-001
 pub fn today_in(tz: &TimeZone) -> String {
-    Timestamp::now().to_zoned(tz.clone()).date().to_string()
+    Timestamp::now()
+        .to_zoned_datetime(tz.clone())
+        .date()
+        .to_string()
 }
 
 /// The current instant as the one timestamp form the database stores: UTC,

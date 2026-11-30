@@ -37,7 +37,7 @@ How the one container image is built reproducibly, kept small and unprivileged, 
 - .github/workflows/docker-publish.yml — workflow and job `permissions` (`SHIP-CI-003`), job `ci` (`SHIP-CI-001`, `SHIP-RELEASE-001`), job `supply-chain` (`SHIP-SUPPLY-003`), job `image` (`SHIP-RELEASE-001`), whose metadata step (`SHIP-RELEASE-001`), build step (`SHIP-IMAGE-001`) and cosign / SBOM / attestation steps (`SHIP-RELEASE-002`) live in the shared workflow in `chainringlabs/ci` that it calls.
 - .github/workflows/ghcr-retention.yml — `permissions` (`SHIP-CI-003`), job `prune` (`SHIP-RELEASE-003`).
 - backend/osv-scanner.toml, backend/deny.toml — the backend advisory ignore lists (`SHIP-SUPPLY-003`, `SHIP-SUPPLY-005`) and the licence, ban and source policy (`SHIP-SUPPLY-007`).
-- renovate.json — `SHIP-SUPPLY-004`, `SHIP-SUPPLY-006` (JSON cannot carry a `@spec` comment; `SHIP-SUPPLY-006` is cited beside the held dependency in backend/Cargo.toml).
+- renovate.json — `SHIP-SUPPLY-004`, `SHIP-SUPPLY-006` (JSON cannot carry a `@spec` comment; `SHIP-SUPPLY-006` is cited by its tests in backend/tests/supply_chain.rs).
 - Related, unannotated: .gitignore; env.example; frontend/osv-scanner.toml (per-lockfile OSV ignore list read by the scan); README.md (Quick start, Verifying the image, Updating, Backup & restore); SECURITY.md (Supply chain); CONTRIBUTING.md (Before you push); .github/pull_request_template.md.
 - Consumed from other segments: `app` — the binary's `--healthcheck` mode (`main`, `api::health::probe_from_env`) that the image's `HEALTHCHECK` runs, and the `STATIC_DIR` setting the runtime stage and compose file supply.
 - Consumers: `app` (`STATIC_DIR`, environment passthrough, health endpoint).

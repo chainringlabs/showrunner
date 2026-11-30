@@ -47,7 +47,9 @@ pub fn iso_offset(days: i64) -> String {
 }
 
 pub fn utc_today() -> jiff::civil::Date {
-    jiff::Timestamp::now().to_zoned(TimeZone::UTC).date()
+    jiff::Timestamp::now()
+        .to_zoned_datetime(TimeZone::UTC)
+        .date()
 }
 
 /// AppState wired with a real pool and a TMDB client pointed at `tmdb_base`.

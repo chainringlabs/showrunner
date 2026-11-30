@@ -22,7 +22,7 @@ async fn fresh_state() -> AppState {
     AppState::new(pool, tmdb, TimeZone::UTC)
 }
 
-fn ny(datetime: &str) -> Zoned {
+fn ny(datetime: &str) -> ZonedDateTime {
     format!("{datetime}[America/New_York]").parse().unwrap()
 }
 
@@ -97,7 +97,7 @@ fn a_five_field_or_empty_expression_is_a_config_error_naming_the_variable() {
 #[test]
 fn fire_times_are_evaluated_in_the_configured_timezone() {
     // 12:00 UTC is 07:00 in New York, so today's 06:00 has passed there.
-    let after: Zoned = "2026-11-17T12:00:00Z[UTC]".parse().unwrap();
+    let after: ZonedDateTime = "2026-11-17T12:00:00Z[UTC]".parse().unwrap();
     let after = after.with_time_zone(TimeZone::get("America/New_York").unwrap());
     let next = next_fire(&parse_cron("0 0 6 * * *").unwrap(), &after).unwrap();
     assert_eq!(

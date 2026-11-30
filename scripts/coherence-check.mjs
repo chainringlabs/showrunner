@@ -185,7 +185,7 @@ function checkSpecIntegrity() {
     const sides = new Set((codeRefs.get(id) || []).map(l => l.side));
     const inCode = sides.has('code') || sides.has('both');
     const inTest = sides.has('test') || sides.has('both');
-    if (!inCode && !UNCITABLE.has(id)) noCode.push(id);
+    if (!inCode && !UNCITABLE.has(id) && !TEST_CITED_ONLY.has(id)) noCode.push(id);
     if (!inTest && !UNCITABLE.has(id) && !VERIFIED_BY_REVIEW.has(id)) noTest.push(id);
   }
 
@@ -197,6 +197,12 @@ function checkSpecIntegrity() {
 const UNCITABLE = new Set([
   'SHIP-SUPPLY-004', // Renovate rules live in renovate.json; JSON cannot carry a comment
   'SHIP-CI-005',     // branch protection is a repository setting, not a file in the tree
+]);
+
+// Implemented specs whose subject cannot carry a citation but which a test
+// enforces; the test citation is still required. Each entry needs a reason.
+const TEST_CITED_ONLY = new Set([
+  'SHIP-SUPPLY-006', // constrains renovate.json rules; JSON cannot carry a comment
 ]);
 
 // Implemented specs that are compile-time properties with no runtime observable;
