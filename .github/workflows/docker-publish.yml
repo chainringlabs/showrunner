@@ -36,7 +36,9 @@ jobs:
     if: ${{ github.event_name != 'pull_request' }}
     permissions:
       contents: read
-    uses: ./.github/workflows/ci.yml
+    # `./` rather than the newer `$/` form: the pinned actionlint (1.7.12)
+    # rejects `$/`. Both run ci.yml from this same commit.
+    uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository]
 
   # The organization's shared publish workflow builds, pushes, signs and
   # attests; this repository cannot alter those steps.
