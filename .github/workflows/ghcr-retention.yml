@@ -13,4 +13,4 @@ jobs:
   prune:
     permissions:
       packages: write
-    uses: chainringlabs/ci/.github/workflows/ghcr-retention.yml@ac626f5955a6f2d4ad7df999aa13580c92bb56d0 # v2.1.0
+    uses: chainringlabs/ci/.github/workflows/ghcr-retention.yml@4dc95715e7b5c5362334341c4365ba774213cfb8 # v2.1.1
