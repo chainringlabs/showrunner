@@ -5,7 +5,7 @@
   ],
   "packageRules": [
     {
-      "description": "Keep all Docker base images (node/rust builders + chainguard glibc-dynamic runtime) in one PR so builder and runtime never desync — the rust builder's glibc must not get ahead of the runtime's.",
+      "description": "Keep all Docker base images (node/rust builders + the aged chainguard glibc-dynamic runtime, base/glibc-dynamic) in one PR so builder and runtime never desync — the rust builder's glibc must not get ahead of the runtime's.",
       "matchDatasources": [
         "docker"
       ],

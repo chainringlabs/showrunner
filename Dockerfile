@@ -39,11 +39,12 @@ RUN cargo build --release --locked
 RUN mkdir -p /rootfs/data && chown -R 65532:65532 /rootfs
 
 # @spec SHIP-IMAGE-002
-# Stage 3: Runtime — Chainguard glibc-dynamic. No shell, no package manager,
+# Stage 3: Runtime — Chainguard glibc-dynamic, as the 3-day-delayed,
+# signature-verified copy chainringlabs/base-images publishes (`aged`). No shell, no package manager,
 # no libssl (rustls handles TLS). The image's default user is uid 65532
 # (nonroot) and it ships a CA bundle at /etc/ssl/certs/ca-certificates.crt
 # which reqwest's rustls-platform-verifier picks up automatically.
-FROM cgr.dev/chainguard/glibc-dynamic:latest@sha256:92f18a7d6956f570a5ebe603c65a7d44ed936f25bed1e392456fbeb74a5ab53a
+FROM ghcr.io/chainringlabs/base/glibc-dynamic:aged@sha256:92f18a7d6956f570a5ebe603c65a7d44ed936f25bed1e392456fbeb74a5ab53a
 
 WORKDIR /app
 
