@@ -110,7 +110,7 @@ jobs:
     if: ${{ github.event_name == 'schedule' }}
     permissions:
       contents: read
-    uses: chainringlabs/ci/.github/workflows/supply-chain.yml@8257523ec32ecf78bb71af30090b87d5220ebe84 # v1.4.1
+    uses: chainringlabs/ci/.github/workflows/supply-chain.yml@3c2db426aebd3b46eb6a871ce8f718e2c8a01c90 # v2.0.0
     with:
       npm-dir: frontend
       cargo-dir: backend
