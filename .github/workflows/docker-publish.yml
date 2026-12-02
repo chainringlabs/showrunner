@@ -17,7 +17,7 @@ jobs:
     name: Supply chain
     permissions:
       contents: read
-    uses: chainringlabs/ci/.github/workflows/supply-chain.yml@8257523ec32ecf78bb71af30090b87d5220ebe84 # v1.4.1
+    uses: chainringlabs/ci/.github/workflows/supply-chain.yml@3c2db426aebd3b46eb6a871ce8f718e2c8a01c90 # v2.0.0
     with:
       npm-dir: frontend
       cargo-dir: backend
@@ -36,7 +36,9 @@ jobs:
     if: ${{ github.event_name != 'pull_request' }}
     permissions:
       contents: read
-    uses: ./.github/workflows/ci.yml
+    # `./` rather than the newer `$/` form: the pinned actionlint (1.7.12)
+    # rejects `$/`. Both run ci.yml from this same commit.
+    uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository]
 
   # The organization's shared publish workflow builds, pushes, signs and
   # attests; this repository cannot alter those steps.
@@ -52,4 +54,4 @@ jobs:
       id-token: write
       attestations: write
       artifact-metadata: write
-    uses: chainringlabs/ci/.github/workflows/docker-publish.yml@8257523ec32ecf78bb71af30090b87d5220ebe84 # v1.4.1
+    uses: chainringlabs/ci/.github/workflows/docker-publish.yml@3c2db426aebd3b46eb6a871ce8f718e2c8a01c90 # v2.0.0
