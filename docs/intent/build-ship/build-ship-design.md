@@ -19,6 +19,8 @@ Showrunner ships as one container image. This segment owns how that image is bui
 
 `docker-compose.yml` builds locally, restarts unless stopped, publishes `3001:3001`, mounts the named volume `showrunner_data` at `/data`, and passes `SERVER_HOST`, `SERVER_PORT`, `DATABASE_URL`, `TMDB_API_KEY` (required: compose refuses to start when it is unset or empty, before the container exists), `RESYNC_CRON`, `TIMEZONE`, `CORS_ALLOWED_ORIGIN`, and `RUST_LOG` with defaults, plus a hard-coded `STATIC_DIR`. `DB_MAX_CONNECTIONS` is not passed. The compose file declares no `healthcheck` of its own and inherits the image's; `docker compose ps` shows the state. Docker does not restart a container for being unhealthy, so the status is for operators and orchestrators to act on. `.dockerignore` keeps `.git`, dotenv files, build outputs, `node_modules`, `dist`, Markdown, `.claude/`, `data/`, and `*.db` out of the context.
 
+`backend/.cargo/config.toml` sets `registry.global-min-publish-age = "7 days"`, the Cargo counterpart of the `.npmrc` setting: any cargo command that resolves versions (`cargo update`, `cargo add`, a build without `--locked`) considers no crate version published in the last seven days, from Cargo 1.100. The image build itself never resolves, because it builds with `--locked`.
+
 ## Merge gates (`ci.yml`)
 
 On pull requests directly, and as a workflow called from `docker-publish.yml` on every push to `main` or `v*` tag, two jobs under `permissions: contents: read`. Branch protection on `main` lists both as required checks, so a pull request cannot merge while either is red:
