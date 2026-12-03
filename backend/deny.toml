@@ -7,9 +7,14 @@
 
 [advisories]
 # Vulnerable and unsound crates are always denied. Unmaintained crates anywhere
-# in the graph and yanked releases are denied too.
+# in the graph are denied too.
 unmaintained = "all"
-yanked = "deny"
+# A yanked release is reported, not denied. With the 7-day publish age in
+# backend/.cargo/config.toml, cargo cannot move to the replacement of a freshly yanked
+# version for a week, and a denial would stop every publish until then (it did
+# on 2026-12-02, pin-project-lite). A yank for a security reason comes with an
+# advisory, and advisories are still denied.
+yanked = "warn"
 # Every id here must also be an entry in osv-scanner.toml, which carries the
 # reason and the effectiveUntil date (tests/supply_chain.rs enforces the
 # pairing). Remove an id here when its osv-scanner.toml entry is removed.
