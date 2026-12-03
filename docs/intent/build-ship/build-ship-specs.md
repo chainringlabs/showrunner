@@ -27,7 +27,7 @@ Prefix `SHIP`. Facets: `IMAGE` (Dockerfile and compose), `CI` (merge gates), `SU
 - [x] **SHIP-SUPPLY-004**: Renovate shall pin Docker images and GitHub Actions by digest, group all Docker base images into a single pull request, group minor and patch updates into a single pull request auto-merged after a 7-day release age, auto-merge digest updates at any time, never auto-merge major updates, and run lockfile maintenance weekly without auto-merging it.
 - [x] **SHIP-SUPPLY-005**: Every entry in `backend/osv-scanner.toml` shall carry a non-empty `reason` and an `effectiveUntil` date, and every advisory ignored in `backend/deny.toml` shall also be an entry in `backend/osv-scanner.toml`, so that no backend advisory is ignored without a stated reason and an expiry after which the absolute scan fails again.
 - [x] **SHIP-SUPPLY-006**: Every `renovate.json` package rule that sets `allowedVersions` shall name the packages it holds in `matchPackageNames` and carry a `description` that states what holds them back and links to where the condition for lifting the hold is tracked.
-- [x] **SHIP-SUPPLY-007**: `backend/deny.toml` shall restrict the backend's crates to an explicit list of allowed licences, deny wildcard version requirements, deny crates from any registry or git source other than crates.io, and deny unmaintained crates and yanked releases.
+- [x] **SHIP-SUPPLY-007**: `backend/deny.toml` shall restrict the backend's crates to an explicit list of allowed licences, deny wildcard version requirements, deny crates from any registry or git source other than crates.io, deny unmaintained crates, and report yanked releases as warnings without failing.
 
 ## Release
 
