@@ -16,7 +16,7 @@ RUN npm run build
 
 # @spec SHIP-IMAGE-001
 # Stage 2: Build backend
-FROM rust:1.99-slim-trixie@sha256:2752b332db73fdbb7dc576f06c82ed1f312005784ef913d7e04a28f5f55dc581 AS backend-build
+FROM rust:1.100-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 AS backend-build
 WORKDIR /app
 
 # Copy manifests first for dependency caching. No glob on Cargo.lock: the
@@ -44,7 +44,7 @@ RUN mkdir -p /rootfs/data && chown -R 65532:65532 /rootfs
 # no libssl (rustls handles TLS). The image's default user is uid 65532
 # (nonroot) and it ships a CA bundle at /etc/ssl/certs/ca-certificates.crt
 # which reqwest's rustls-platform-verifier picks up automatically.
-FROM ghcr.io/chainringlabs/base/glibc-dynamic:aged@sha256:92f18a7d6956f570a5ebe603c65a7d44ed936f25bed1e392456fbeb74a5ab53a
+FROM ghcr.io/chainringlabs/base/glibc-dynamic:aged@sha256:975a3e321b5169d7c78fcc559481eaacbe4220659c713ff4e896d9766f534f34
 
 WORKDIR /app
 
