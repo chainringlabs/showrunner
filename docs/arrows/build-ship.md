@@ -73,7 +73,7 @@ All nine are recorded as Deferred items in the LLD (Open Questions & Future Deci
 3. **Semver tags will be pruned** — the shared publish workflow's `Extract metadata` step adds a `sha-*` tag on every `main` push and ghcr-retention.yml:`prune` keeps five, while README.md → Updating suggests pinning `showrunner:0.1` (LLD Deferred 5).
 4. **README backup instructions cannot work** — README.md → Backup & restore runs `docker compose exec app sqlite3 …` against the shell-less Dockerfile runtime stage (LLD Deferred 6).
 5. **Variable passthrough disagrees with docs** — README.md → Configuration lists `DB_MAX_CONNECTIONS`, which docker-compose.yml:`app` does not pass; compose hard-codes `STATIC_DIR`, which the README does not document; `SERVER_PORT` is tunable but the `3001:3001` mapping is fixed (LLD Deferred 7).
-6. **Floating `stable` Rust in CI vs pinned 1.98 in the image** — ci.yml:`backend` uses `dtolnay/rust-toolchain@…# stable`; Dockerfile:`backend-build` pins `rust:1.98-slim-trixie` (LLD Deferred 8).
+6. **Floating `stable` Rust in CI vs pinned 1.98 in the image** — ci.yml:`backend` uses `dtolnay/rust-toolchain` with `toolchain: stable`; Dockerfile:`backend-build` pins `rust:1.98-slim-trixie` (LLD Deferred 8).
 7. **Renovate residue** — renovate.json: overlapping Docker automerge rules (`automergeType: branch` vs the grouped PR), a stable-image list naming postgres/mariadb/nginx/redis/traefik, and `:enablePreCommit` without a pre-commit config (LLD Deferred 9).
 8. **Ignore files negate a dot-prefixed example file** — .gitignore and .dockerignore both carry `!.env.example` while the committed template is `env.example` (LLD Deferred 10).
 
