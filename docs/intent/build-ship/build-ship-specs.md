@@ -18,6 +18,8 @@ Prefix `SHIP`. Facets: `IMAGE` (Dockerfile and compose), `CI` (merge gates), `SU
 - [x] **SHIP-CI-003**: Every workflow shall declare least-privilege permissions and reference every action by commit SHA with a version comment.
 - [x] **SHIP-CI-004**: Every Monday at 13:00 UTC, CI shall run the supply-chain scan against `main` in absolute mode so that advisories against already-merged dependencies are surfaced.
 - [x] **SHIP-CI-005**: Branch protection on `main` shall require the `Backend (Rust)` and `Frontend (React/TypeScript)` checks to pass before a pull request can merge, so a merge with red CI cannot reach `main`.
+- [x] **SHIP-CI-006**: When a pull request is opened, reopened, marked ready for review or receives a new commit, `codex-review.yml` shall call the organization's shared Codex review workflow, pinned by commit, granting it `contents: read` and `pull-requests: write` and passing the `OPENROUTER_API_KEY` secret by name, and shall cancel a review of the same pull request that is still running.
+- [x] **SHIP-CI-007**: The checks `codex-review.yml` reports shall not be among the checks required to merge into `main`.
 
 ## Supply
 
