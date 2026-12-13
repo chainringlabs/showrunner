@@ -46,6 +46,10 @@ OSV runs in **diff mode** on pull requests: the base branch's lockfiles are fetc
 
 On push to `main`, on `v*` tags, and on pull requests, with no workflow-level permissions (`permissions: {}`), each job granted only its own and the publish job alone holding the wide ones (packages, id-token, attestations, artifact-metadata): the supply-chain scan and, on pushes and tags, the CI gates (`ci.yml` as a called workflow) run first, then `image`, which requires both. `image` is a call of the organization's shared publish workflow (`chainringlabs/ci`, pinned by commit), so the steps that follow are that workflow's and this repository cannot alter them; the signature names the shared workflow as signer and this repository as source. Pull requests build only. Pushes log in to GHCR with the workflow token, derive tags (`latest` on the default branch, semver `X.Y.Z` and `X.Y` from `v*` tags, `sha-<short>` always), build with GitHub Actions cache, push, then `cosign sign --yes` keyless against the digest, generate an SPDX SBOM from the pushed digest, and attach SBOM and SLSA build-provenance attestations to the registry. The build is single-platform (the runner's `linux/amd64`). The publish job depends on the scan but not on `ci.yml`.
 
+## AI review (`codex-review.yml`)
+
+`codex-review.yml` calls the organization's shared Codex review workflow (`chainringlabs/ci`, pinned by commit) when a pull request is opened, reopened, marked ready or pushed to. It gives each pull request a second opinion from a model of a different vendor than the agent that writes most of the code, posted as one comment that later runs edit. It is advisory: its checks (`review / Review` and `review / Comment`) are not required, and a failed or mistaken review blocks nothing. The shared workflow treats the pull request as untrusted text. Its `Review` job can only read the repository and runs OpenAI's Codex action with no network, sending its requests to OpenRouter under the organization's `OPENROUTER_API_KEY` secret, which the caller passes by name. Its `Comment` job, the only one whose token can write to the pull request, runs no code from it. Draft pull requests, bot-authored ones and ones from forks are skipped, and a new commit cancels the review of the one before it.
+
 ## Retention and dependency updates
 
 `ghcr-retention.yml` runs Mondays 06:00 UTC and on demand, with `packages: write`, keeping `latest` plus the five most recent tagged versions and deleting untagged manifests; the pruning is done by the organization's shared retention workflow (`chainringlabs/ci`, called at a pinned commit), which relies on the cleanup action being referrer-aware so signatures and attestations of kept images survive. Because every `main` push adds a `sha-*` tag, older semver tags fall out of the five.
@@ -72,6 +76,7 @@ On push to `main`, on `v*` tags, and on pull requests, with no workflow-level pe
 | Where the scan logic lives | The organization's shared workflow (`chainringlabs/ci`), pinned by commit | A copy in this repository | One reviewed scan for every repository; a change reaches this one only when its pin is raised. The ignore lists and the lockfile locations stay here. |
 | Image trust | Keyless cosign signature, SPDX SBOM attestation, SLSA provenance | Unsigned; key-based signing | Verifiable with the workflow identity and no key to protect (SECURITY.md, "Supply chain"; README.md, "Verifying the image"). |
 | Retention | `latest` + 5 tagged, untagged pruned, weekly | Keep everything | Bounded registry use with rollback headroom (ghcr-retention.yml, job `prune`, a call of the shared workflow in `chainringlabs/ci`). |
+| Standing of the AI review | An advisory comment; its checks are not required | A required check; a review that requests changes | Its accuracy on this codebase is unmeasured. As a gate, a model's mistake or a provider outage would block merges, Renovate's auto-merge among them. |
 | Platforms | `linux/amd64` only | Multi-arch | Matches the homelab host. |
 | Health check | `HEALTHCHECK` in the image invoking the binary's `--healthcheck` mode | No check; curl in the image; a compose `healthcheck` command | A dead database with a live process should fail the container's health, not hide behind a 200. The distroless image has no shell or curl, and a compose `healthcheck` also executes inside the container, so the binary's own probe is the only command that can run there; declaring it in the image means every consumer of the image gets it, not only this compose file. |
 | Health check cadence | 30 s interval, 5 s timeout, 10 s start period, 3 retries | Docker defaults (30 s / 30 s / 0 s / 3) | The probe's own 3 s limit fits inside 5 s; the start period covers migrations on first boot; three failures filter a single slow `SELECT 1`. |
@@ -97,7 +102,7 @@ On push to `main`, on `v*` tags, and on pull requests, with no workflow-level pe
 ## References
 
 - Dockerfile; docker-compose.yml; .dockerignore; .gitignore; env.example
-- .github/workflows/ci.yml, docker-publish.yml, ghcr-retention.yml
+- .github/workflows/ci.yml, codex-review.yml, docker-publish.yml, ghcr-retention.yml
 - renovate.json; frontend/osv-scanner.toml; backend/osv-scanner.toml; backend/deny.toml; backend/tests/supply_chain.rs; frontend/vitest.config.ts (coverage thresholds)
 - README.md ("Quick start (Docker)", "Verifying the image", "Updating", "Backup & restore"); SECURITY.md ("Supply chain"); CONTRIBUTING.md ("Before you push"); .github/pull_request_template.md
 - Consumers: `app` (`STATIC_DIR`, env passthrough, health endpoint)
