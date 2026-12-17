@@ -1,0 +1,9 @@
+# @spec SHIP-IMAGE-001
+# The Node version for local shells (mise) and for CI (actions/setup-node reads this
+# file). Exact versions only; Renovate updates them. Keep the major in step with the Node
+# image in the Dockerfile. Rust is pinned in rust-toolchain.toml.
+[tools]
+node = "26.15.0"
+
+[settings]
+lockfile = true
