@@ -68,14 +68,13 @@ How the one container image is built reproducibly, kept small and unprivileged, 
 
 All nine are recorded as Deferred items in the LLD (Open Questions & Future Decisions → Deferred) and are still true at `4da220e`:
 
-1. **`npm ci` hardening is inconsistent** — ci.yml:`frontend` step `Install dependencies` runs lifecycle scripts; Dockerfile:`frontend-build` and the shared scan's `Install npm deps (no scripts)` do not (LLD Deferred 3).
-2. **No `concurrency:` groups** on ci.yml or docker-publish.yml; only the shared retention workflow that ghcr-retention.yml:`prune` calls declares one (LLD Deferred 4).
-3. **Semver tags will be pruned** — the shared publish workflow's `Extract metadata` step adds a `sha-*` tag on every `main` push and ghcr-retention.yml:`prune` keeps five, while README.md → Updating suggests pinning `showrunner:0.1` (LLD Deferred 5).
-4. **README backup instructions cannot work** — README.md → Backup & restore runs `docker compose exec app sqlite3 …` against the shell-less Dockerfile runtime stage (LLD Deferred 6).
-5. **Variable passthrough disagrees with docs** — README.md → Configuration lists `DB_MAX_CONNECTIONS`, which docker-compose.yml:`app` does not pass; compose hard-codes `STATIC_DIR`, which the README does not document; `SERVER_PORT` is tunable but the `3001:3001` mapping is fixed (LLD Deferred 7).
-6. **Floating `stable` Rust in CI vs pinned 1.98 in the image** — ci.yml:`backend` uses `dtolnay/rust-toolchain` with `toolchain: stable`; Dockerfile:`backend-build` pins `rust:1.98-slim-trixie` (LLD Deferred 8).
-7. **Renovate residue** — renovate.json: overlapping Docker automerge rules (`automergeType: branch` vs the grouped PR), a stable-image list naming postgres/mariadb/nginx/redis/traefik, and `:enablePreCommit` without a pre-commit config (LLD Deferred 9).
-8. **Ignore files negate a dot-prefixed example file** — .gitignore and .dockerignore both carry `!.env.example` while the committed template is `env.example` (LLD Deferred 10).
+1. **`npm ci` hardening is inconsistent** — ci.yml:`frontend` step `Install dependencies` runs lifecycle scripts; Dockerfile:`frontend-build` and the shared scan's `Install npm deps (no scripts)` do not (LLD Deferred 2).
+2. **No `concurrency:` groups** on ci.yml or docker-publish.yml; only the shared retention workflow that ghcr-retention.yml:`prune` calls declares one (LLD Deferred 3).
+3. **Semver tags will be pruned** — the shared publish workflow's `Extract metadata` step adds a `sha-*` tag on every `main` push and ghcr-retention.yml:`prune` keeps five, while README.md → Updating suggests pinning `showrunner:0.1` (LLD Deferred 4).
+4. **README backup instructions cannot work** — README.md → Backup & restore runs `docker compose exec app sqlite3 …` against the shell-less Dockerfile runtime stage (LLD Deferred 5).
+5. **Variable passthrough disagrees with docs** — README.md → Configuration lists `DB_MAX_CONNECTIONS`, which docker-compose.yml:`app` does not pass; compose hard-codes `STATIC_DIR`, which the README does not document; `SERVER_PORT` is tunable but the `3001:3001` mapping is fixed (LLD Deferred 6).
+6. **Renovate residue** — renovate.json: overlapping Docker automerge rules (`automergeType: branch` vs the grouped PR), a stable-image list naming postgres/mariadb/nginx/redis/traefik, and `:enablePreCommit` without a pre-commit config (LLD Deferred 7).
+7. **Ignore files negate a dot-prefixed example file** — .gitignore and .dockerignore both carry `!.env.example` while the committed template is `env.example` (LLD Deferred 8).
 
 ## Work Required
 
@@ -83,10 +82,9 @@ All nine are recorded as Deferred items in the LLD (Open Questions & Future Deci
 *(none)*
 
 ### Should Fix
-1. Add `--ignore-scripts` to ci.yml's `Install dependencies` step (Finding 2).
-2. Fix the README backup procedure and the variable documentation (Findings 5, 6; cascade to `app` for `STATIC_DIR` / `DB_MAX_CONNECTIONS`).
-3. Add `concurrency:` groups to CI and publish (Finding 3).
+1. Add `--ignore-scripts` to ci.yml's `Install dependencies` step (Finding 1).
+2. Fix the README backup procedure and the variable documentation (Findings 4, 5; cascade to `app` for `STATIC_DIR` / `DB_MAX_CONNECTIONS`).
+3. Add `concurrency:` groups to CI and publish (Finding 2).
 
 ### Nice to Have
-4. Clean up the Renovate rules and the ignore-file example name (Findings 8, 9).
-5. Decide whether CI should pin the Rust toolchain to the image's version (Finding 7).
+4. Clean up the Renovate rules and the ignore-file example name (Findings 6, 7).

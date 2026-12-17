@@ -1,0 +1,6 @@
+# @spec SHIP-IMAGE-001
+# The Rust release for local shells and CI; rustup reads this file by itself. Keep the
+# minor in step with the rust image in the Dockerfile. llvm-tools is for cargo-llvm-cov.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt", "llvm-tools"]
