@@ -2,15 +2,5 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>chainringlabs/renovate-config"
-  ],
-  "packageRules": [
-    {
-      "description": "Keep all Docker base images (node/rust builders + the aged chainguard glibc-dynamic runtime, base/glibc-dynamic) in one PR so builder and runtime never desync — the rust builder's glibc must not get ahead of the runtime's.",
-      "matchDatasources": [
-        "docker"
-      ],
-      "groupName": "docker base images",
-      "groupSlug": "docker-base-images"
-    }
   ]
 }

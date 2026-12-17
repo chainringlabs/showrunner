@@ -73,8 +73,7 @@ All nine are recorded as Deferred items in the LLD (Open Questions & Future Deci
 3. **Semver tags will be pruned** — the shared publish workflow's `Extract metadata` step adds a `sha-*` tag on every `main` push and ghcr-retention.yml:`prune` keeps five, while README.md → Updating suggests pinning `showrunner:0.1` (LLD Deferred 4).
 4. **README backup instructions cannot work** — README.md → Backup & restore runs `docker compose exec app sqlite3 …` against the shell-less Dockerfile runtime stage (LLD Deferred 5).
 5. **Variable passthrough disagrees with docs** — README.md → Configuration lists `DB_MAX_CONNECTIONS`, which docker-compose.yml:`app` does not pass; compose hard-codes `STATIC_DIR`, which the README does not document; `SERVER_PORT` is tunable but the `3001:3001` mapping is fixed (LLD Deferred 6).
-6. **Renovate residue** — renovate.json: overlapping Docker automerge rules (`automergeType: branch` vs the grouped PR), a stable-image list naming postgres/mariadb/nginx/redis/traefik, and `:enablePreCommit` without a pre-commit config (LLD Deferred 7).
-7. **Ignore files negate a dot-prefixed example file** — .gitignore and .dockerignore both carry `!.env.example` while the committed template is `env.example` (LLD Deferred 8).
+6. **Ignore files negate a dot-prefixed example file** — .gitignore and .dockerignore both carry `!.env.example` while the committed template is `env.example` (LLD Deferred 7).
 
 ## Work Required
 
@@ -87,4 +86,4 @@ All nine are recorded as Deferred items in the LLD (Open Questions & Future Deci
 3. Add `concurrency:` groups to CI and publish (Finding 2).
 
 ### Nice to Have
-4. Clean up the Renovate rules and the ignore-file example name (Findings 6, 7).
+4. Clean up the ignore-file example name (Finding 6).
