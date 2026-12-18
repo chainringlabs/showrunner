@@ -28,7 +28,7 @@ jobs:
     if: ${{ github.event_name != 'schedule' }}
     permissions:
       contents: read
-    uses: chainringlabs/ci/.github/workflows/workflow-lint.yml@d11b9f4ead4cae049011bb2b73f0668a68164503 # v2.5.0
+    uses: chainringlabs/ci/.github/workflows/workflow-lint.yml@af9c82e6ca316258ef6f23904e940f1c1afb8169 # v2.6.0
 
   # @spec SHIP-CI-001
   backend:
@@ -49,7 +49,7 @@ jobs:
           workspaces: backend
 
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
         with:
           tool: cargo-llvm-cov
 
@@ -123,7 +123,7 @@ jobs:
     if: ${{ github.event_name == 'schedule' }}
     permissions:
       contents: read
-    uses: chainringlabs/ci/.github/workflows/supply-chain.yml@d11b9f4ead4cae049011bb2b73f0668a68164503 # v2.5.0
+    uses: chainringlabs/ci/.github/workflows/supply-chain.yml@af9c82e6ca316258ef6f23904e940f1c1afb8169 # v2.6.0
     with:
       npm-dir: frontend
       cargo-dir: backend
