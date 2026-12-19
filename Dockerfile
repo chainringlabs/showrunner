@@ -44,7 +44,7 @@ RUN mkdir -p /rootfs/data && chown -R 65532:65532 /rootfs
 # no libssl (rustls handles TLS). The image's default user is uid 65532
 # (nonroot) and it ships a CA bundle at /etc/ssl/certs/ca-certificates.crt
 # which reqwest's rustls-platform-verifier picks up automatically.
-FROM ghcr.io/chainringlabs/base/glibc-dynamic:aged@sha256:919b768a3ae235c639044797d63c217ccc268d0e4555d706610cd7cc76980db9
+FROM ghcr.io/chainringlabs/base/glibc-dynamic:aged@sha256:a6de5304f0918018c49bb04bc21f39e6ca8495b5dca2db3a4afe2ae85b466763
 
 WORKDIR /app
 
