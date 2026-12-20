@@ -147,11 +147,7 @@ export interface ShowDetail {
 
 export type WatchLogAction = "watched" | "unwatched";
 export type WatchLogScope =
-	| "episode"
-	| "season"
-	| "show"
-	| "through_episode"
-	| "movie";
+	"episode" | "season" | "show" | "through_episode" | "movie";
 
 export interface WatchLogEntry {
 	id: number;
